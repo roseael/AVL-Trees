@@ -285,3 +285,39 @@ void displayLevelorder(AVLNode* root) {
     levelorder(root);
     cout << endl;
 }
+
+// Main function demonstrating AVL tree operations
+int main() {
+    AVLNode* root = NULL;  // Initialize empty tree
+    
+    // Insert nodes into the AVL tree
+    root = insert(root, 10);
+    root = insert(root, 20);
+    root = insert(root, 30);
+    root = insert(root, 40);
+    root = insert(root, 50);
+    root = insert(root, 25);
+    
+    // Display the tree after insertions
+    cout << "After insertions:" << endl;
+    displayInorder(root);
+    displayPreorder(root);
+    displayPostorder(root);
+    displayLevelorder(root);
+    cout << "Height: " << height(root) << endl;
+    
+    // Search for specific keys
+    cout << "\nSearch 25: " << (search(root, 25) ? "Found" : "Not found") << endl;
+    cout << "Search 35: " << (search(root, 35) ? "Found" : "Not found") << endl;
+    
+    // Delete a node
+    root = deleteNode(root, 40);
+    cout << "\nAfter deleting 40:" << endl;
+    displayInorder(root);
+    displayPreorder(root);
+    displayPostorder(root);
+    displayLevelorder(root);
+    cout << "Height: " << height(root) << endl;
+    
+    return 0;
+}
