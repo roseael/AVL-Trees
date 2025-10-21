@@ -106,3 +106,74 @@ AVLNode* insert(AVLNode* node, int key) {
     // Insert was a good one return the (unchanged) node pointer
     return node;
 }
+// Delete a node with given key from the AVL tree
+// Returns the new root of the subtree
+AVLNode* deleteNode(AVLNode* node, int key) {
+    // 1. Perform standard BST delete
+    if (!node) {
+        return node;
+    }
+    
+    if (key < node->key) {
+        node->left = deleteNode(node->left, key);
+    } else if (key > node->key) {
+        node->right = deleteNode(node->right, key);
+    } else {
+        // Node with only one child or no child
+        if (!node->left || !node->right) {
+            AVLNode* temp = node->left ? node->left : node->right;
+            if (!temp) {
+                // No child case
+                temp = node;
+                node = NULL;
+            } else {
+                // One child case: copy the contents
+                *node = *temp;
+            }
+            delete temp;
+        } else {
+            // Node with two children: Get inorder successor (smallest in right subtree)
+            AVLNode* temp = minValueNode(node->right);
+            node->key = temp->key;
+            node->right = deleteNode(node->right, temp->key);
+        }
+    }
+     
+    // If tree had only one node, return
+    if (!node) {
+        return node;
+    }
+    
+    // 2. Update height of current node
+    updateHeight(node);
+    
+    // 3. Get balance factor to check if this node became unbalanced
+    int balance = getBalance(node);
+    
+    // 4. If unbalanced, there are 4 cases:
+    
+    // Left Left Case
+    if (balance > 1 && getBalance(node->left) >= 0) {
+        return rotateRight(node);
+    }
+    
+    // Left Right Case
+    if (balance > 1 && getBalance(node->left) < 0) {
+        node->left = rotateLeft(node->left);
+        return rotateRight(node);
+    }
+    
+    // Right Right Case
+    if (balance < -1 && getBalance(node->right) <= 0) {
+        return rotateLeft(node);
+    }
+    
+    // Right Left Case
+    if (balance < -1 && getBalance(node->right) > 0) {
+        node->right = rotateRight(node->right);
+        return rotateLeft(node);
+    }
+    
+    return node;
+}
+
