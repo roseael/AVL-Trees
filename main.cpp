@@ -48,3 +48,17 @@ AVLNode* rotateRight(AVLNode* y) {
 
     return x;  // New root of this subtree
 }
+
+// Rotate left, x is the old root node that will be replaced
+AVLNode* rotateLeft(AVLNode* x) {
+    AVLNode* y = x->right;       // y will be our new root node
+    AVLNode* T2 = y->left;     // if y has a left child we need to move it
+    // Perform rotation
+    y->left = x;        // the old root node moves down and become a child
+    x->right = T2;       // if the new root node had a left child it is moved
+   // Update heights of old and new root nodes
+    updateHeight(y);
+    updateHeight(x);
+
+    return y;  // New root of this subtree
+}
