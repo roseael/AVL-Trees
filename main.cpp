@@ -177,3 +177,111 @@ AVLNode* deleteNode(AVLNode* node, int key) {
     return node;
 }
 
+// Inorder traversal: Left -> Root -> Right
+// Produces sorted output for BST
+void inorder(AVLNode* node) {
+    if (node) {
+        inorder(node->left);
+        cout << node->key << " ";
+        inorder(node->right);
+    }
+}
+
+// Preorder traversal: Root -> Left -> Right
+void preorder(AVLNode* node) {
+    if (node) {
+        cout << node->key << " ";
+        preorder(node->left);
+        preorder(node->right);
+    }
+}
+
+// Postorder traversal: Left -> Right -> Root
+// Useful for deleting tree (delete children before parent)
+void postorder(AVLNode* node) {
+    if (node) {
+        postorder(node->left);
+        postorder(node->right);
+        cout << node->key << " ";
+    }
+}
+
+// Level-order traversal: Visit nodes level by level (Breadth-First Search)
+// Uses a queue to process nodes in order of their depth
+void levelorder(AVLNode* root) {
+    if (!root) {
+        return;
+    }
+    
+    queue<AVLNode*> q;
+    q.push(root);
+    
+    while (!q.empty()) {
+        AVLNode* current = q.front();
+        q.pop();
+        
+        cout << current->key << " ";
+        
+        // Enqueue left child
+        if (current->left) {
+            q.push(current->left);
+        }
+        
+        // Enqueue right child
+        if (current->right) {
+            q.push(current->right);
+        }
+    }
+}
+
+// Search for a key in the tree
+// Returns true if found, false otherwise
+bool search(AVLNode* node, int key) {
+    if (!node) {
+        return false;
+    }
+    if (key == node->key) {
+        return true;
+    }
+    if (key < node->key) {
+        return search(node->left, key);
+    }
+    return search(node->right, key);
+}
+
+// Find the node with minimum key value (leftmost node)
+AVLNode* minValueNode(AVLNode* node) {
+    AVLNode* current = node;
+    while (current->left) {
+        current = current->left;
+    }
+    return current;
+}
+
+// Display tree in inorder (sorted)
+void displayInorder(AVLNode* root) {
+    cout << "Inorder: ";
+    inorder(root);
+    cout << endl;
+}
+
+// Display tree in preorder
+void displayPreorder(AVLNode* root) {
+    cout << "Preorder: ";
+    preorder(root);
+    cout << endl;
+}
+
+// Display tree in postorder
+void displayPostorder(AVLNode* root) {
+    cout << "Postorder: ";
+    postorder(root);
+    cout << endl;
+}
+
+// Display tree in level-order
+void displayLevelorder(AVLNode* root) {
+    cout << "Level-order: ";
+    levelorder(root);
+    cout << endl;
+}
